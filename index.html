@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আশা, তোমার জন্য</title>
+<meta name="claude:search" content="A Bangla New Year 2027 surprise page. Tap to release sky lanterns, each one carrying a promise, ending with fireworks. Night sky design with a countdown to midnight.">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#14163a;--low:#4a2a5e;--flame:#ffb347;--paper:#ffe3b0;--ink:#fff6e8;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(var(--sky) 40%,var(--low));background-color:var(--sky);color:var(--ink);font-family:'Hind Siliguri',sans-serif;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:0 24px}
+h1{font:400 clamp(2.4rem,11vw,4.5rem)/1.3 Galada,cursive;margin:0}
+p{font-size:1.15rem;line-height:1.7;margin:0;max-width:30ch;min-height:5.1em}
+#count{color:var(--paper);font-size:.95rem}
+button{font:600 1.1rem 'Hind Siliguri',sans-serif;background:var(--flame);color:#2a1630;border:0;border-radius:40px;padding:14px 30px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fanush{position:fixed;bottom:-90px;width:52px;height:68px;border-radius:50% 50% 30% 30%;background:radial-gradient(circle at 50% 85%,#fff3c4,var(--flame) 45%,#e5603b);box-shadow:0 0 35px 8px #ffb34766;animation:up 9s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),calc(-100vh - 100px)) scale(.45);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.fanush{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <div id="count"></div>
+  <h1 id="title">আশা,</h1>
+  <p id="text" aria-live="polite">কিছু কথা আছে, যেগুলো সামনে দাঁড়িয়ে বলতে পারি না। তাই ফানুসে ভরে রেখেছি।</p>
+  <button id="btn">প্রথম ফানুস ওড়াও</button>
+</main>
+<script>
+const wishes=[
+ ["জানো?","দিনের মধ্যে অনেকবার তোমার কথা মনে পড়ে। কোনো কারণ ছাড়াই।"],
+ ["আমার শান্তি","সারাদিন যেমনই যাক, তোমার কাছে ফিরলেই ভালো লাগে।"],
+ ["সত্যি কথা","সবসময় বলতে পারি না, কিন্তু তোমাকে অনেক ভালোবাসি।"],
+ ["তোমার অজান্তে","তোমার হাসিটা দেখলে আমার খারাপ দিনটাও চুপচাপ ভালো হয়ে যায়। তুমি টেরও পাও না।"],
+ ["মাফ করে দিও","আজ রাগের মাথায় গালাগালি করে তোমার সকালটা নষ্ট করেছি। মন ভালো ছিল না, কিন্তু সেটা অজুহাত না। পারলে ক্ষমা করে দিও।"],
+ ["তোমার নাম","মানুষ আশা নিয়ে নতুন বছর শুরু করে। আমার কিছু চাইতে হয় না…"]
+];
+const $=id=>document.getElementById(id);
+let i=0,party=false;
+const bn=n=>n.toLocaleString('bn-BD',{minimumIntegerDigits:2});
+function tick(){
+  const d=new Date(2027,0,1)-new Date();
+  $('count').textContent=d>0?`২০২৭ আসতে বাকি ${bn(Math.floor(d/36e5))} ঘণ্টা ${bn(Math.floor(d/6e4)%60)} মিনিট ${bn(Math.floor(d/1e3)%60)} সেকেন্ড`:'২০২৭ চলে এসেছে';
+}
+tick();setInterval(tick,1000);
+function lantern(x){
+  const f=document.createElement('div');f.className='fanush';
+  f.style.left=x+'%';f.style.setProperty('--x',(Math.random()*80-40)+'px');
+  document.body.appendChild(f);setTimeout(()=>f.remove(),9000);
+}
+$('btn').onclick=()=>{
+  if(i<wishes.length){
+    lantern(10+Math.random()*70);
+    [$('title').textContent,$('text').textContent]=wishes[i++];
+    $('btn').textContent=i<wishes.length?'আরেকটা ফানুস ওড়াও':'শেষ চমকটা দেখো';
+  }else if(!party){
+    party=true;
+    $('title').textContent='শুভ নববর্ষ ২০২৭';
+    $('text').textContent='…কারণ আমার আশা আমার পাশেই আছে। শুভ নববর্ষ, আশা। ভালোবাসি। — তোমার শুভ';
+    $('btn').textContent='আবার আতশবাজি';
+    show();
+  }else show();
+};
+const c=$('c'),g=c.getContext('2d');let dots=[],run=false;
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function burst(){
+  const x=c.width*(.15+Math.random()*.7),y=c.height*(.1+Math.random()*.4),h=Math.random()*360;
+  for(let k=0;k<70;k++){const a=Math.random()*6.283,s=1+Math.random()*4;dots.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h})}
+  if(!run){run=true;draw()}
+}
+function draw(){
+  g.clearRect(0,0,c.width,c.height);
+  dots=dots.filter(d=>d.l>0);
+  for(const d of dots){d.x+=d.vx;d.y+=d.vy;d.vy+=.04;d.l-=.012;g.fillStyle=`hsla(${d.h},95%,70%,${Math.max(d.l,0)})`;g.fillRect(d.x,d.y,3,3)}
+  if(dots.length)requestAnimationFrame(draw);else run=false;
+}
+function show(){for(let k=0;k<9;k++){setTimeout(burst,k*350);setTimeout(()=>lantern(Math.random()*85),k*250)}}
+</script>
+</body>
+</html>
